@@ -60,8 +60,9 @@ if(kc==='yes2')kbPixel();
         <li><a href="#about">About</a></li>
         <li class="drop"><a href="#events" aria-haspopup="true">Programs ▾</a>
           <ul class="sub">
+            <li><a href="#events">All programs</a></li>
             <li><a href="https://sundays.kambium.earth">Community Sundays</a></li>
-            <li><a href="https://www.tickettailor.com/events/kambiumpartners/2012165" target="_blank" rel="noopener">Mentoring Foundation Training</a></li>
+            <li data-until="2027-03-11T10:00:00Z"><a href="https://www.tickettailor.com/events/kambiumpartners/2012165" target="_blank" rel="noopener">Mentoring Foundation Training</a></li>
             <li><a href="/boys">Boys</a></li>
           </ul>
         </li>
@@ -170,10 +171,11 @@ if(kc==='yes2')kbPixel();
       <div>
         <h3>Wilderness Skills <em>Community Sundays</em></h3>
         <p class="meta">Six Sundays · 29 Nov 2026 to 18 Apr 2027<br>Sintra Mountain, Colares, Portugal</p>
+        <p class="meta" id="fe-next">Next: Sun 13 Dec, The Craft Village and Winter Gift-Making</p>
         <p>Fire, water, shelter, tracking and wild food, through the winter. For families, adults on their own and elders.</p>
         <ul class="dots" style="margin-top:.8rem">
           <li>Come for a single Sunday, from €45 per adult or €50 for an adult with a child.</li>
-          <li>Or join all six with the Winter Arc: €195 for an adult with a child.</li>
+          <li id="fe-arc">Or join all six with the Winter Arc: €195 for an adult with a child.</li>
           <li>Up to 30 people each Sunday. Everyone 17 and under comes with an adult.</li>
           <li>Book by Thursday 9 PM before each Sunday.</li>
         </ul>
@@ -183,18 +185,42 @@ if(kc==='yes2')kbPixel();
 
     <div class="upcoming">
       <p class="subhead">Coming up</p>
-      <ul class="prog">
-        <li>
-          <p class="pdate"><span>29</span>Nov 2026</p>
+      <ul class="prog" id="prog">
+        <li data-start="2026-12-13T10:30:00Z" data-when="13 December 2026 · Sintra Mountain, Colares">
+          <p class="pdate"><span>13</span>Dec 2026</p>
           <figure class="photo pthumb"><img src="images/sundays.webp" alt="" loading="lazy" onerror="this.classList.add('missing')"></figure>
-          <div class="ptext"><h4>Community Sunday, first of six</h4><p>Sintra Mountain, Colares</p></div>
+          <div class="ptext"><h4>Community Sunday: The Craft Village and Winter Gift-Making</h4><p>Sintra Mountain, Colares · 10:30 to 16:30</p></div>
           <a class="btn light" href="https://sundays.kambium.earth">Book →</a>
         </li>
-        <li>
+        <li data-start="2027-01-17T10:30:00Z" data-when="17 January 2027 · Sintra Mountain, Colares">
+          <p class="pdate"><span>17</span>Jan 2027</p>
+          <figure class="photo pthumb"><img src="images/sundays.webp" alt="" loading="lazy" onerror="this.classList.add('missing')"></figure>
+          <div class="ptext"><h4>Community Sunday: Reading the Landscape: Water, Tracking and Bird Language</h4><p>Sintra Mountain, Colares · 10:30 to 16:30</p></div>
+          <a class="btn light" href="https://sundays.kambium.earth">Book →</a>
+        </li>
+        <li data-start="2027-02-14T10:30:00Z" data-when="14 February 2027 · Sintra Mountain, Colares">
+          <p class="pdate"><span>14</span>Feb 2027</p>
+          <figure class="photo pthumb"><img src="images/sundays.webp" alt="" loading="lazy" onerror="this.classList.add('missing')"></figure>
+          <div class="ptext"><h4>Community Sunday: Four Hours Without Shelter</h4><p>Sintra Mountain, Colares · 10:30 to 16:30</p></div>
+          <a class="btn light" href="https://sundays.kambium.earth">Book →</a>
+        </li>
+        <li data-start="2027-03-07T10:30:00Z" data-when="7 March 2027 · Sintra Mountain, Colares">
+          <p class="pdate"><span>7</span>Mar 2027</p>
+          <figure class="photo pthumb"><img src="images/sundays.webp" alt="" loading="lazy" onerror="this.classList.add('missing')"></figure>
+          <div class="ptext"><h4>Community Sunday: Wild Food, Cooking with Fire and Spring Arrival</h4><p>Sintra Mountain, Colares · 10:30 to 16:30</p></div>
+          <a class="btn light" href="https://sundays.kambium.earth">Book →</a>
+        </li>
+        <li data-start="2027-03-11T10:00:00Z" data-when="11 to 14 March 2027 · Relíquias (Vale da Lua), Alentejo">
           <p class="pdate"><span>11</span>Mar 2027</p>
           <figure class="photo pthumb"><img src="images/image14.jpg" alt="" loading="lazy" onerror="this.classList.add('missing')"></figure>
           <div class="ptext"><h4>Deep Nature Connection Mentoring Foundation Training</h4><p>11 to 14 March · Relíquias (Vale da Lua), Alentejo · Early bird €265 until 5 January</p></div>
           <a class="btn light" href="https://www.tickettailor.com/events/kambiumpartners/2012165" target="_blank" rel="noopener">Book →</a>
+        </li>
+        <li data-start="2027-04-18T09:30:00Z" data-when="18 April 2027 · Sintra Mountain, Colares">
+          <p class="pdate"><span>18</span>Apr 2027</p>
+          <figure class="photo pthumb"><img src="images/sundays.webp" alt="" loading="lazy" onerror="this.classList.add('missing')"></figure>
+          <div class="ptext"><h4>Community Sunday: Camouflage, Invisibility and the Way of the Scout</h4><p>Sintra Mountain, Colares · 10:30 to 16:30 · Winter Arc members and anyone who joined 4 of the first 5 Sundays</p></div>
+          <a class="btn light" href="https://sundays.kambium.earth">Book →</a>
         </li>
       </ul>
       <p class="tg">New dates go out first on our <a href="https://t.me/kambiumearth" target="_blank" rel="noopener">Telegram channel</a>.</p>
@@ -203,6 +229,10 @@ if(kc==='yes2')kbPixel();
     <details class="past" id="past">
       <summary class="subhead">Past events &amp; courses</summary>
       <div class="past-list">
+        <a class="past-item" href="https://sundays.kambium.earth">
+          <figure class="photo"><img src="images/sundays.webp" alt="" loading="lazy" onerror="this.classList.add('missing')"></figure>
+          <div><h4>Community Sunday: Preparing for Winter: Wood, Fire and Acorns</h4><p>29 November 2026 · Sintra Mountain, Colares</p></div>
+        </a>
         <a class="past-item" href="https://buytickets.at/kambiumpartners/2012165" target="_blank" rel="noopener">
           <figure class="photo"><img src="images/image14.jpg" alt="" loading="lazy" onerror="this.classList.add('missing')"></figure>
           <div><h4>Deep Nature Connection Mentoring Foundation Training</h4><p>19 to 22 March 2026 · Relíquias, Alentejo</p></div>
@@ -227,6 +257,31 @@ if(kc==='yes2')kbPixel();
     </details>
   </div>
 </section>
+
+<script>
+/* Events auto-update (WEB_GUIDE 9). Each row in #prog has data-start (UTC). When an event starts it moves to the top of Past events,
+   so the next upcoming event is always first. The Sundays feature card shows the next Sunday. No weekly edit or scheduled task needed. */
+(function(){
+  var now=Date.now(),list=document.getElementById('prog'),past=document.querySelector('#past .past-list');
+  if(list&&past){
+    [].slice.call(list.querySelectorAll('li[data-start]')).forEach(function(li){
+      if(new Date(li.getAttribute('data-start')).getTime()>now)return;
+      var a=document.createElement('a');a.className='past-item';a.href=li.querySelector('a.btn').href;
+      var img=li.querySelector('img'),f=document.createElement('figure');f.className='photo';
+      if(img){var i=img.cloneNode();i.alt='';f.appendChild(i);}
+      var d=document.createElement('div'),h=document.createElement('h4'),p=document.createElement('p');
+      h.textContent=li.querySelector('h4').textContent;p.textContent=li.getAttribute('data-when');
+      d.appendChild(h);d.appendChild(p);a.appendChild(f);a.appendChild(d);
+      past.insertBefore(a,past.firstChild);li.remove();
+    });
+    if(!list.querySelector('li')){var e=document.createElement('li');e.className='pempty';e.innerHTML='<p>New dates are on the way. Watch our Telegram channel.</p>';list.appendChild(e);}
+  }
+  var next=null;[].some.call(document.querySelectorAll('#prog li[data-start]'),function(li){if(/Community Sunday/.test(li.querySelector('h4').textContent)){next=li;return true;}});
+  var fn=document.getElementById('fe-next');
+  if(fn){if(next){var dt=new Date(next.getAttribute('data-start'));fn.textContent='Next: Sun '+dt.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][dt.getUTCMonth()]+', '+next.querySelector('h4').textContent.replace('Community Sunday: ','');}else{fn.remove();}}
+  var arc=document.getElementById('fe-arc');if(arc&&now>Date.UTC(2026,11,10,21,0))arc.remove();
+})();
+</script>
 
 <!-- ===== Video ===== -->
 <section class="sec taste" id="taste">
@@ -339,6 +394,8 @@ h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',funct
 document.querySelectorAll('.yt').forEach(function(y){y.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y.dataset.id+'?autoplay=1&playsinline=1&rel=0';f.title=y.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';y.replaceWith(f)})});})();
 </script>
 <script>
+/* Programs dropdown: items with data-until disappear once that event starts. */
+(function(){var n=Date.now();[].forEach.call(document.querySelectorAll('.nav li[data-until]'),function(li){if(new Date(li.getAttribute('data-until')).getTime()<=n)li.remove();});})();
 /* Site rule (WEB_GUIDE 1.13): any link outside kambium.earth and its subdomains opens in a new tab. Also catches links added by script. */
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href^="http"]').forEach(function(a){var h=a.hostname.toLowerCase();if(h!=='kambium.earth'&&!/\.kambium\.earth$/.test(h)){a.target='_blank';a.rel='noopener';}});});
 </script>

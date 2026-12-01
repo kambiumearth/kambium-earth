@@ -4,7 +4,7 @@
 
 **Where to work:** the Claude project "Kambium Websites", in a chat started from the Claude desktop app with this computer linked (so Claude can use Chrome). One project for all website work; one chat per update session.
 
-Version 20261128. Read this before any change to kambium.earth, sundays.kambium.earth or any page under them. It holds the rules, styling, hosting, DNS, file layout and workflow. If something here conflicts with an older handoff note, this guide wins. Update it (and its version date) whenever something structural changes.
+Version 20261201. Read this before any change to kambium.earth, sundays.kambium.earth or any page under them. It holds the rules, styling, hosting, DNS, file layout and workflow. If something here conflicts with an older handoff note, this guide wins. Update it (and its version date) whenever something structural changes.
 
 ---
 
@@ -15,7 +15,7 @@ Version 20261128. Read this before any change to kambium.earth, sundays.kambium.
 3. **Dates in file and folder names:** no dashes, e.g. 20261102.
 4. **Joshua's bio facts:** he has lived in Portugal 5 years (arrived 2021); Melina 8 years. Co-founded Kambium in 2024. Don't feature his Permaculture Design Certificate.
 5. **Forms must be free.** Tally is the form tool.
-6. **Every new event goes in two places:** the "Coming up" list on kambium.earth AND the Programs dropdown in the nav (on every page that has the nav).
+6. **Every new event goes in two places:** the "Coming up" list on kambium.earth AND the Programs dropdown in the nav (on every page that has the nav). Every individual Community Sunday has its own row in Coming up. Events move to Past events by themselves when they start (section 9).
 7. **Bump the stylesheet version** (`style.css?v=YYYYMMDDx`) in every HTML file of that repo whenever style.css changes, so visitors never see a stale stylesheet.
 8. **End of every update session:** ask Joshua whether he is finished with updates and whether he wants a debug run (checklist in section 10).
 9. **Never edit without checking the live result afterwards.** Confirm the commit landed, then confirm the live page changed.
@@ -172,7 +172,7 @@ To give Claude file access in a future chat, connect a folder in the Claude desk
 ## 6. Page structure
 
 ### Nav (same on index.html and boys.html)
-About (`#about`) · **Programs ▾** (link to `#events`; dropdown: Community Sundays → sundays.kambium.earth, Mentoring Foundation Training → Ticket Tailor 2012165, Boys → /boys) · Articles (`#articles`, hidden under 900px) · Mentoring (`/mentoring/`, hidden under 900px; changed 16 Nov 2026 from joshuaglass.net) · Contact (`#contact`, dark capsule).
+About (`#about`) · **Programs ▾** (link to `#events`; dropdown: All programs → `#events` (first item, added 1 Dec 2026), Community Sundays → sundays.kambium.earth, Mentoring Foundation Training → Ticket Tailor 2012165, Boys → /boys) · Articles (`#articles`, hidden under 900px) · Mentoring (`/mentoring/`, hidden under 900px; changed 16 Nov 2026 from joshuaglass.net) · Contact (`#contact`, dark capsule).
 On boys.html every `#anchor` is written `/#anchor`.
 At 900px and below (phones and tablets): a "Menu" capsule button, pushed to the far right of the header (`margin-left:auto`, fixed 12 Nov 2026), opens the full list, dropdown items shown indented. Same component on sundays.kambium.earth. The script sits just before `</body>`.
 
@@ -181,7 +181,7 @@ At 900px and below (phones and tablets): a "Menu" capsule button, pushed to the 
 2. `#about` What we do: three cards, each with one bottom-aligned button (`.offer-btn`): Book a discovery call (Proton) / Join a Community Sunday / Foundation Training, March 2027
 3. Photo strip
 4. `#team` Your Guides (Joshua, Melina). `#lineage` (Jeannine Tidwell, Tim Corcoran) is HIDDEN with the `hidden` attribute until Joshua rewrites it
-5. `#events` (dark): Sundays feature card → "Coming up" programme list (`ul.prog`) → Telegram text line → `#past` collapsed `<details>` list (text only)
+5. `#events` (dark): Sundays feature card (stays the featured event; shows "Next: Sun DD Mon, title" in `#fe-next`, and the Winter Arc line `#fe-arc` disappears after Thu 10 Dec 2026, 9 PM) → "Coming up" programme list (`ul.prog#prog`, one row per Sunday and per event, in date order) → Telegram text line → `#past` collapsed `<details>` list. An events script just before the Video section moves each row whose `data-start` (UTC) has passed to the top of Past events, using its `data-when` text, so the next event is always first. When nothing is left it shows "New dates are on the way". Dropdown items carry `data-until` and are removed by a small script on every page once their event starts.
 6. `#taste` light band: 4-day program video
 7. `#articles` Substack feed (`#kb-feed`)
 8. `#apply` Work or volunteer (sand)
@@ -202,7 +202,7 @@ Every "Book a discovery call" button and the floating phone button ("Book a call
 ### sundays.kambium.earth sections (ids)
 `#glance` The Day · `#sundays` The Sundays · `#join` (nav label "Price") · `#details` · `#families` · `#guides` · `#faq` · `#contact`. Nav has no link back to kambium.earth (Joshua removed it); the logo links to kambium.earth. Book button goes to Ticket Tailor checkout. Has the global Menu button at 900px and below (added 2 Nov 2026).
 
-Sundays hero (11 Nov 2026): text left-aligned; place shown as a fact line (Tenor caps, hairline under, no pill); buttons "Book Sun DD Mon →" (`#hn-btn`, Ticket Tailor checkout) and "All six Sundays" (`#hn-arc`, links to `#join`). Under the hero, a Next Sunday box (`aside.next-call`, parchment panel overlapping the photo's lower edge, approved by Joshua 12 Nov 2026 as an exception to the one-box rule) shows the date, the title and all six dates (`#hn-dates`: next underlined, past crossed out). The floating phone button reads "Book Sun DD Mon" too. A small script right after the hero holds the six dates and titles (copied from the Ticket Tailor ticket groups) and switches the line and button to the next Sunday at 16:30 Lisbon time on each Sunday. It updates both Book buttons and the date row, removes the All six Sundays button after the Winter Arc closes (Thu 10 Dec 2026, 9 PM), and removes the box and shows "See the Sundays" after the last Sunday. Checkout still opens on the list of dates (all six share one Ticket Tailor link). No weekly commit or scheduled task is needed. The static text in the HTML still reads 29 Nov (seen only by link previews and no-JS visitors).
+Sundays hero (11 Nov 2026): text left-aligned; place shown as a fact line (Tenor caps, hairline under, no pill); buttons "Book Sun DD Mon →" (`#hn-btn`, Ticket Tailor checkout) and "All six Sundays" (`#hn-arc`, links to `#join`). Under the hero, a Next Sunday box (`aside.next-call`, parchment panel overlapping the photo's lower edge, approved by Joshua 12 Nov 2026 as an exception to the one-box rule) shows the date, the title and all six dates (`#hn-dates`: next underlined, past crossed out). The floating phone button reads "Book Sun DD Mon" too. A small script right after the hero holds the six dates and titles (copied from the Ticket Tailor ticket groups) and switches the line and button to the next Sunday at 10:30 Lisbon time on each Sunday, the moment it starts (changed 1 Dec 2026 from 16:30, same rule as the kambium.earth events list). It updates both Book buttons and the date row, removes the All six Sundays button after the Winter Arc closes (Thu 10 Dec 2026, 9 PM), and removes the box and shows "See the Sundays" after the last Sunday. Checkout still opens on the list of dates (all six share one Ticket Tailor link). No weekly commit or scheduled task is needed. The static text in the HTML reads 13 Dec (updated 1 Dec 2026; seen only by link previews and no-JS visitors).
 
 ---
 
@@ -278,16 +278,17 @@ Sun #F7E511: on bark only, one or two highlighted words at most. No cool greys, 
 ## 9. Recurring tasks
 
 **Add an event**
-1. Add a row to `ul.prog` in index.html (date, 72px thumbnail, title, place and key price/deadline, Book link to that event's own checkout in whichever box office).
-2. Add it to the Programs dropdown in index.html AND boys.html.
+1. Add a row to `ul.prog` in index.html, in date order (date, 72px thumbnail, title, place and key price/deadline, Book link to that event's own checkout, Coliven listing or box office). Give the `<li>` `data-start` (start time in UTC, e.g. `2027-03-11T10:00:00Z`; Lisbon is UTC in winter, UTC+1 in summer) and `data-when` (the date and place line shown once it is past).
+2. Add it to the Programs dropdown in index.html, boys.html AND mentoring/index.html, with `data-until` set to the same start time.
 3. If the event has a page-level offer (like the Foundation Training card button), update that too.
-4. When it ends: remove it from Coming up and the dropdown, add it to the top of the `#past` list.
+4. Nothing to do when it happens: the scripts move it to Past events and drop it from the dropdown at its start time. Tidy the static HTML now and then (move past rows into `#past` by hand) so link previews and no-JS visitors see current dates.
+5. Events are also listed on Coliven (from Dec 2026), where many people will read details and check out.
 
 **Change styles:** edit style.css in both repos, then bump `?v=` in every HTML file.
 
 **New page:** copy the head, header (with Menu button) and footer/scripts from index.html, fix `#anchor` links to `/#anchor`, give it its own title, description, canonical and og tags, add `noindex` if it's not public yet, add it to the nav where Joshua says, test at all widths.
 
-**New Sundays season:** update the dates, titles, end times and Winter Arc deadline in the hero script on sundays.kambium.earth, the date spans in `#hn-dates`, and the static Next Sunday text, so they match Ticket Tailor.
+**New Sundays season:** update the dates, titles, start times and Winter Arc deadline in the hero script on sundays.kambium.earth, the date spans in `#hn-dates`, and the static Next Sunday text, so they match Ticket Tailor. On kambium.earth add one `ul.prog` row per Sunday and update the feature card and the `#fe-arc` deadline in the events script.
 
 **Unhide lineage:** remove the `hidden` attribute from `div#lineage` once Joshua sends the new text.
 
@@ -327,6 +328,7 @@ Sun #F7E511: on bark only, one or two highlighted words at most. No cool greys, 
 - Testimonials: only Mathilde's verified quote so far.
 - Melina's bio check.
 - Add GA ID in Ticket Tailor; mention GA in the Policies doc.
+- Ask Joshua: should Book buttons point to Coliven listings once those exist?
 - Later: automatic events sync (daily GitHub Action reading both Ticket Tailor box offices via API; Joshua adds the API keys as GitHub secrets).
 - Buttons (`.btn`) are 42px tall site-wide, below the 44px tap-target rule; the Sundays hero buttons are 45px on phones. Raise `.btn` padding in both repos.
 - Lesson logged 2 Nov 2026: the phone menu was added to kambium.earth but not to Sundays, and tablets (761 to 900px) had hidden nav links. Both fixed. Always treat nav, footer, banner and CTA as global components (section 1b).
