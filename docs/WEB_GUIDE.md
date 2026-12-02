@@ -33,6 +33,7 @@ Most visitors arrive on phones (links from Telegram, WhatsApp, Instagram, email)
 **Global components.** These exist on every page of every Kambium site and must stay identical in markup, CSS and behaviour. A change to one is a change to all, made in the same session, in every repo:
 - Header and nav, including the **Menu button and phone menu** (CSS block marked "Site menu: GLOBAL component", script before `</body>`)
 - Footer (© line, Policies, Back to top, Cookie settings, NIF line)
+- Back to top: links use `href="#top"` and `id="top"` sits on `<body>`, never on the sticky header (a link to a sticky element does not scroll; fixed 2 Dec 2026)
 - Cookie banner + Google Analytics consent script
 - Stylesheet link with version tag
 - Floating phone CTA (`.mobile-book`, "Join an event" on kambium.earth, "Book" on Sundays)
