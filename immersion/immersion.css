@@ -279,3 +279,4 @@ footer .gap{outline:2px dashed #c0783f;outline-offset:3px}
 .ip .hphoto.gap-photo::before{top:auto;bottom:16px;left:auto;right:16px;max-width:320px}
 .ip .bleed-l.gap-photo{background:repeating-linear-gradient(135deg,#e1c9a9 0 14px,#eedfcc 14px 28px)}
 .ip .guides .ph.gap-photo{position:relative}
+.ip .guides article p+p{margin-top:.75em}
