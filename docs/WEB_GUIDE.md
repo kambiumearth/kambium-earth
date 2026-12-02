@@ -175,8 +175,8 @@ To give Claude file access in a future chat, connect a folder in the Claude desk
 
 ## 6. Page structure
 
-### Nav (same on index.html and boys.html)
-About (`#about`) · **Programs ▾** (link to `#events`; dropdown: All programs → `#events` (first item, added 1 Dec 2026), Community Sundays → sundays.kambium.earth, Winter Wilderness Immersion → /immersion/ (`data-until` 2027-02-19T14:00:00Z), Mentoring Foundation Training → Ticket Tailor 2012165, Boys → /boys) · Articles (`#articles`, hidden under 900px) · Mentoring (`/mentoring/`, hidden under 900px; changed 16 Nov 2026 from joshuaglass.net) · Contact (`#contact`, dark capsule).
+### Nav (same on index.html, boys.html, mentoring/index.html and immersion/index.html)
+About (`#about`) · **Programs ▾** (link to `#events`; dropdown: All programs → `#events` (first item, added 1 Dec 2026), Community Sundays → sundays.kambium.earth, Winter Wilderness Immersion → /immersion/ (`data-until` 2027-02-19T14:00:00Z), Mentoring Foundation Training → Ticket Tailor 2012165, Boys → /boys) · **Immersion** (`li.nav-imm` → /immersion/, top-level link right after Programs, added 2 Dec 2026 by Joshua; carries the same `data-until` 2027-02-19T14:00:00Z so the dropdown script removes it when the immersion starts; visible at every width, `aria-current` on /immersion) · Articles (`#articles`, hidden under 900px) · Mentoring (`/mentoring/`, hidden under 900px; changed 16 Nov 2026 from joshuaglass.net) · Contact (`#contact`, dark capsule).
 On boys.html every `#anchor` is written `/#anchor`.
 At 900px and below (phones and tablets): a "Menu" capsule button, pushed to the far right of the header (`margin-left:auto`, fixed 12 Nov 2026), opens the full list, dropdown items shown indented. Same component on sundays.kambium.earth. The script sits just before `</body>`.
 
@@ -330,7 +330,7 @@ Sun #F7E511: on bark only, one or two highlighted words at most. No cool greys, 
 - Delete the old `community` DNS record if unused.
 - Lineage text rewrite, then unhide.
 - /mentoring names Tim Corcoran and Jeannine Tidwell (link: twineagles.org home) and "their lineage of mentors" (link: https://www.twineagles.org/lineage.html) for now. Joshua will make a dedicated lineage page on kambium.earth; repoint the link then.
-- /immersion: ask Pedro for the Terra Alta photos at 2400px (current ones are 1,600px at most) and the names of his photographers for the footer credit. Pedro and Melina are checking bios, Terra Alta facts, food, prices and terms (list in the project doc "20261202 immersion checks for Pedro and Mel"); fix anything they correct. Settle the walk time from Ulgueira (the page says 20 minutes in one place and 15 in another). Credit the bow drill and night candle and embers photos if Joshua names a photographer.
+- /immersion: Pedro and Melina are checking bios, Terra Alta facts, food, prices and terms (list in the project doc "20261202 immersion checks for Pedro and Mel"); fix anything they correct. Settled 2 Dec 2026: Pedro confirmed the photos as they are (credit stays "courtesy of Terra Alta"), and the walk from Ulgueira is 20 minutes everywhere on the page. Credit the bow drill and night candle and embers photos if Joshua names a photographer.
 - Foundation Training thumbnail: Melina is updating the Ticket Tailor image (Todoist task, label `melina`).
 - Crossed-out €300 on the All Six Sundays card: keep or remove?
 - Testimonials: only Mathilde's verified quote so far.
