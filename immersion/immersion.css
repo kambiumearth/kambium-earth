@@ -302,3 +302,8 @@ footer .gap{outline:2px dashed #c0783f;outline-offset:3px}
 @media (max-width:760px){.ip .hphoto::after{background:linear-gradient(180deg,rgba(40,14,8,.6) 0%,rgba(40,14,8,.5) 30%,rgba(40,14,8,.3) 48%,rgba(40,14,8,.3) 62%,rgba(40,14,8,.72) 100%)}}
 .ip .between.shape{margin:clamp(32px,4vw,48px) 0 clamp(40px,5vw,64px)}
 .ip .chart.mini{max-width:340px;margin-top:1.2rem}
+.ip .qgrid.qrow{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center;column-gap:clamp(32px,6vw,96px)}
+.ip .qrow .detail{margin-top:0;width:100%}
+.ip .qrow .qtext .h3{margin-top:clamp(28px,3.5vw,44px)}
+.ip .qrow .totop{grid-column:1/-1}
+@media (max-width:760px){.ip .qgrid.qrow{grid-template-columns:1fr}.ip .qrow .detail{max-width:260px}}
