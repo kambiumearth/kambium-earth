@@ -280,3 +280,16 @@ footer .gap{outline:2px dashed #c0783f;outline-offset:3px}
 .ip .bleed-l.gap-photo{background:repeating-linear-gradient(135deg,#e1c9a9 0 14px,#eedfcc 14px 28px)}
 .ip .guides .ph.gap-photo{position:relative}
 .ip .guides article p+p{margin-top:.75em}
+.ip .alentejo.sunday{margin-top:1.6rem}
+.ip .bring .hl+p{margin-top:1rem}
+.ip .after{margin-top:.8rem;max-width:38rem}
+/* /immersion/details (hidden page for applicants) */
+.ip .dhero{padding:clamp(56px,8vw,96px) 0 clamp(40px,6vw,64px)}
+.ip .dhero .kick{font:400 .8rem/1.5 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+.ip .dhero h1{margin-top:.6rem}
+.ip .dhero p.lead{margin-top:1rem;max-width:40rem}
+.ip .dhero a{color:var(--sand);font-weight:700}
+.ip .wb.first{margin-top:0;padding-top:0;border-top:0}
+.ip .gtk.gtkw{max-width:52rem}
+.ip .know{margin-top:clamp(56px,8vw,96px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--hairline)}
+.ip #ask .ask{margin:0}
