@@ -4,7 +4,7 @@
 
 **Where to work:** the Claude project "Kambium Websites", in a chat started from the Claude desktop app with this computer linked (so Claude can use Chrome). One project for all website work; one chat per update session.
 
-Version 20261201. Read this before any change to kambium.earth, sundays.kambium.earth or any page under them. It holds the rules, styling, hosting, DNS, file layout and workflow. If something here conflicts with an older handoff note, this guide wins. Update it (and its version date) whenever something structural changes.
+Version 20261201b. Read this before any change to kambium.earth, sundays.kambium.earth or any page under them. It holds the rules, styling, hosting, DNS, file layout and workflow. If something here conflicts with an older handoff note, this guide wins. Update it (and its version date) whenever something structural changes.
 
 ---
 
@@ -40,7 +40,7 @@ Most visitors arrive on phones (links from Telegram, WhatsApp, Instagram, email)
 - Tally embed loader, fonts, favicon, og/meta pattern
 - New-tab script for links outside kambium.earth (rule 13), just before `</body>`
 
-Before finishing any change, ask: "Does this touch a global component? Which other pages and repos have it?" Then apply it everywhere and test everywhere. Pages today: kambium.earth `/`, `/boys`, `/mentoring/`; sundays.kambium.earth `/`.
+Before finishing any change, ask: "Does this touch a global component? Which other pages and repos have it?" Then apply it everywhere and test everywhere. Pages today: kambium.earth `/`, `/boys`, `/mentoring/`, `/immersion/`; sundays.kambium.earth `/`.
 
 **Breakpoints (shared by all sites):**
 - ≤900px: Menu button replaces the nav (covers phones AND tablets; links hidden at this width must never be unreachable)
@@ -75,6 +75,7 @@ Pages on kambium.earth:
 - `/boys` → `boys.html` (Kambium for Boys pre-registration, noindex)
 - `/youth` → `youth.html` (redirect page to /boys, keep it so old links work)
 - `/mentoring/` → `mentoring/index.html` + `mentoring/mentoring.css` (1:1 mentoring for educators; built from the approved Mentoring Page Sketch, 3 Nov 2026)
+- `/immersion/` → `immersion/index.html` + `immersion/immersion.css` (Winter Wilderness Immersion at Terra Alta, 19 Feb to 26 Mar 2027; built 1 Dec 2026 from the build brief, same folder-page pattern as /mentoring)
 - `carrd-archive.html` (copy of the old Carrd site, reference only, not linked)
 - `docs/WEB_GUIDE.md`, `docs/STYLE_GUIDE.md` (these guides; public but not linked)
 
@@ -123,7 +124,7 @@ Retired: Carrd. The Carrd hub (site 4818175346712276) and the Carrd Sundays site
 | **Ticket Tailor** | Two box offices: **kambiumearth** (events.kambium.earth) and **kambiumpartners** (tickettailor.com/events/kambiumpartners/…). events.kambium.earth shows only kambiumearth events, so the site's own Events section is the full list. The Claude Ticket Tailor connector reaches only the kambiumearth box office. |
 | Sundays event | Ticket Tailor series es_2482274; Book links go to checkout for 29 Nov (ev_9314775). |
 | Foundation Training | kambiumpartners event 2012165: Deep Nature Connection Mentoring Foundation Training, 11 to 14 Mar 2027, Relíquias (Vale da Lua). Early bird €265 until 5 Jan 2027, register by 14 Feb 2027. |
-| **Tally** | Contact form aO99oq "Write to us" (home page, free plan, owner email on; cannot set reply-to). Kambium for Boys pre-registration rDyoBR (boys page, password removed 2 Nov 2026). Embeds use `data-tally-src` + Tally embed.js + a 2.5 s fallback loader. |
+| **Tally** | Contact form aO99oq "Write to us" (home page, free plan, owner email on; cannot set reply-to). Kambium for Boys pre-registration rDyoBR (boys page, password removed 2 Nov 2026). Winter Wilderness Immersion application 0V6BJB (in `#apply` on /immersion; four pages plus a thank-you page that shows the bank details, so the IBAN lives only in the form, never in page HTML; fallback link https://tally.so/r/0V6BJB). Embeds use `data-tally-src` + Tally embed.js + a 2.5 s fallback loader. |
 | **Proton Calendar booking** | Free discovery call: https://calendar.proton.me/bookings#GZW1XOMPQpm2MHKZGPfYGZZsphySYwBGRJtuwtjv81U= |
 | **Google Analytics 4** | Account "Kambium Earth", property kambium.earth, stream "Kambium websites", ID **G-C5XQDPP2Z3**, on every page. Consent Mode v2: denied by default, granted only after "Yes, that's fine". Choice stored in localStorage key `kc`: `yes2` = analytics and Meta pixel (banner since 20261121), `no` = neither; the old value `yes` (analytics only) is treated as analytics and the banner is shown again. Footer "Cookie settings" reopens the banner. Joshua's uBlock blocks his own visits. Added in Ticket Tailor settings 20261121. To do: mention GA and the Meta pixel in the Policies doc. |
 | **Meta pixel** | Dataset "Kambium websites", Pixel ID **29039678249060546**, owned by the Kambium•Earth-Based Learning business portfolio. On every page, but `fbevents.js` is only loaded after `kc` = `yes2` (function `kbPixel()` in the head). Sends PageView everywhere, ViewContent on sundays.kambium.earth, custom BookClick on any events.kambium.earth link. If the page URL has `ref=...` or `utm_source=meta`, booking links get `?ref=` so Ticket Tailor records the source. Also connected in Ticket Tailor (pixel + Conversions API), 20261121. |
@@ -151,6 +152,8 @@ docs/             WEB_GUIDE.md (this guide, master copy), STYLE_GUIDE.md
 images/           photos (container01.jpg hero, image02-14.jpg, gallery*.jpg, logo.webp,
                   sundays.webp, og-home.jpg 1200x630, og-mentoring.jpg 1200x630, favicon.png, apple-touch-icon.png)
 images/mentoring/ retina photos for /mentoring (full size + a -1200 or -800 phone copy, served with srcset)
+immersion/        index.html + immersion.css (page-only styles, all scoped to main.ip)
+images/immersion/ photos for /immersion (full size + phone copy, srcset) and immersion-thumb.jpg (Coming up row); og-immersion.jpg 1200x630 in images/
 shapes/           riso masks: slab.webp, bium.webp, u.webp, b.webp
 carrd-archive.html
 ```
@@ -173,7 +176,7 @@ To give Claude file access in a future chat, connect a folder in the Claude desk
 ## 6. Page structure
 
 ### Nav (same on index.html and boys.html)
-About (`#about`) · **Programs ▾** (link to `#events`; dropdown: All programs → `#events` (first item, added 1 Dec 2026), Community Sundays → sundays.kambium.earth, Mentoring Foundation Training → Ticket Tailor 2012165, Boys → /boys) · Articles (`#articles`, hidden under 900px) · Mentoring (`/mentoring/`, hidden under 900px; changed 16 Nov 2026 from joshuaglass.net) · Contact (`#contact`, dark capsule).
+About (`#about`) · **Programs ▾** (link to `#events`; dropdown: All programs → `#events` (first item, added 1 Dec 2026), Community Sundays → sundays.kambium.earth, Winter Wilderness Immersion → /immersion/ (`data-until` 2027-02-19T14:00:00Z), Mentoring Foundation Training → Ticket Tailor 2012165, Boys → /boys) · Articles (`#articles`, hidden under 900px) · Mentoring (`/mentoring/`, hidden under 900px; changed 16 Nov 2026 from joshuaglass.net) · Contact (`#contact`, dark capsule).
 On boys.html every `#anchor` is written `/#anchor`.
 At 900px and below (phones and tablets): a "Menu" capsule button, pushed to the far right of the header (`margin-left:auto`, fixed 12 Nov 2026), opens the full list, dropdown items shown indented. Same component on sundays.kambium.earth. The script sits just before `</body>`.
 
@@ -182,7 +185,7 @@ At 900px and below (phones and tablets): a "Menu" capsule button, pushed to the 
 2. `#about` What we do: three cards, each with one bottom-aligned button (`.offer-btn`): Book a discovery call (Proton) / Join a Community Sunday / Foundation Training, March 2027
 3. Photo strip
 4. `#team` Your Guides (Joshua, Melina). `#lineage` (Jeannine Tidwell, Tim Corcoran) is HIDDEN with the `hidden` attribute until Joshua rewrites it
-5. `#events` (dark): Sundays feature card (stays the featured event; shows "Next: Sun DD Mon, title" in `#fe-next`, and the Winter Arc line `#fe-arc` disappears after Thu 10 Dec 2026, 9 PM) → "Coming up" programme list (`ul.prog#prog`, one row per Sunday and per event, in date order) → Telegram text line → `#past` collapsed `<details>` list. An events script just before the Video section moves each row whose `data-start` (UTC) has passed to the top of Past events, using its `data-when` text, so the next event is always first. When nothing is left it shows "New dates are on the way". Dropdown items carry `data-until` and are removed by a small script on every page once their event starts.
+5. `#events` (dark): feature card for the Winter Wilderness Immersion (featured program from 1 Dec 2026, Joshua; replaces the Sundays card, so `#fe-next` and `#fe-arc` no longer exist and the events script skips them; after 31 Dec 2026 change its price line to €1,900) → "Coming up" programme list (`ul.prog#prog`, one row per Sunday and per event, in date order) → Telegram text line → `#past` collapsed `<details>` list. An events script just before the Video section moves each row whose `data-start` (UTC) has passed to the top of Past events, using its `data-when` text, so the next event is always first. When nothing is left it shows "New dates are on the way". Dropdown items carry `data-until` and are removed by a small script on every page once their event starts.
 6. `#taste` light band: 4-day program video
 7. `#articles` Substack feed (`#kb-feed`)
 8. `#apply` Work or volunteer (sand)
@@ -199,6 +202,9 @@ Intro (kicker "Kambium for Boys · Winter 2027", h1, paragraph, Who / Where / Wh
 Paths are absolute (`/style.css`, `/images/...`) because the page sits in a folder. Global head, header, footer, cookie banner and menu script are copied from boys.html; page CSS lives in `mentoring/mentoring.css` (own `?v=` tag), every rule scoped to `main.mp`, with `.mhero` and `.mfaq` renamed so style.css `.hero` and Sundays `.faq` don't leak in. Loads Lato 300 as an extra font link (page only).
 Sections (ids, ground): `#hero` (photo, soft fade; phones centre Melina) · `#who` (parchment, sand "What changes" strip) · `#threads` (bark, cordage photo right) · `#included` (parchment, bird-skulls photo left) · `#session` (bark, willow shoot drawing) · `#begin` (parchment) · `#mentor` (bark, heading "Joshua Glass", bio and Pat's quote) · `#questions` (sand) · `#start` (closing photo, soft fade; phones centre Melina). A floating section navigator (slim tab of grain dots at the left edge, opens into a labelled panel on hover or keyboard focus; 901px and up on screens with a mouse) is built by script from `section[data-nav]`.
 Every "Book a discovery call" button and the floating phone button ("Book a call") go to the Proton discovery-call link. Photo credit line "Photos: Melanie Pyne" is added to this page's footer.
+
+### immersion/index.html (/immersion/)
+Folder page like /mentoring: absolute paths, global head/header/footer/scripts copied from /mentoring, page CSS in `immersion/immersion.css` (own `?v=`), every rule scoped to `main.ip`, hero class `.ihero` so style.css `.hero` doesn't leak in. Ten sections alternating grounds, no cards: `#hero` (photo, soft bark fade) · `#changes` (parchment, coast photo bleeding right) · `#who` (bark, embers detail photo) · `#skills` (parchment, a strip of five skill photos on top: Fire, Shelter, Wild food (2×2 collage), Cooking over fire, Tracking and craft; ten skills in two hairline columns; bones detail photo) · `#week` (bark, 3/2/2 numerals, five week themes, cliffs photo, Alentejo block headed by the training's title) · `#land` (parchment, path photo bleeding left; The Weather with an inline SVG chart of March lows and highs, What to Bring) · `#guides` (bark, three portraits, Pedro marked guest teacher) · `#price` (parchment, prices as fact lines, cordage detail) · `#apply` (bark, three steps, Tally 0V6BJB in `.form-card`, the page's one boxed element) · `#questions` (parchment, Good to Know, night candle photo, ⇡ Back to Top). Section guide dots from `section[data-nav]`. Every Apply button and the floating phone button ("Apply") go to `#apply`; share links can use kambium.earth/immersion#apply. Footer credits: Melanie Pyne for craft details, Robin Glass (Joshua), Sabine Verbere (Pedro), "Photos of Terra Alta and the coast: courtesy of Terra Alta" until Pedro names his photographers. Arrivals are met in Ulgueira between 14:00 and 17:00 on 19 Feb, so `data-start` is 2027-02-19T14:00:00Z. The bones photo under Skills carries its own caption, "Photo: Nina Gausling" (Joshua asked for this one caption, 1 Dec 2026).
 
 ### sundays.kambium.earth sections (ids)
 `#glance` The Day · `#sundays` The Sundays · `#join` (nav label "Price") · `#details` · `#families` · `#guides` · `#faq` · `#contact`. Nav has no link back to kambium.earth (Joshua removed it); the logo links to kambium.earth. Book button goes to Ticket Tailor checkout. Has the global Menu button at 900px and below (added 2 Nov 2026).
@@ -310,7 +316,7 @@ Sun #F7E511: on bark only, one or two highlighted words at most. No cool greys, 
 6. Global components identical on every page and repo.
 7. Events: no past dates under Coming up or in the dropdown; site dates match Ticket Tailor.
 8. Meta: title, description, canonical, og image reachable; GA tag and cookie banner present.
-9. No leftover placeholders ("TODO", "KEY_PENDING", "lorem").
+9. No leftover placeholders ("TODO", "KEY_PENDING", "lorem", or `.gap` / `.gap-photo` build markers).
 10. Tidy check: list repo images no page, CSS or guide references, duplicate files (same checksum), stray working files (drafts, backups, .DS_Store, upload or launch folders) and any `_to_delete` folders waiting for Joshua. Report only; delete nothing.
 
 **Last full debug (2 Nov 2026):** HTML valid on all pages (only a cosmetic lowercase doctype note), all local assets present, no horizontal overflow at 360 to 1440px. Fixed: no menu on phones and tablets (global Menu button on both sites, 44px targets), video black on phones (tap-to-play poster plus YouTube link).
@@ -324,6 +330,7 @@ Sun #F7E511: on bark only, one or two highlighted words at most. No cool greys, 
 - Delete the old `community` DNS record if unused.
 - Lineage text rewrite, then unhide.
 - /mentoring names Tim Corcoran and Jeannine Tidwell (link: twineagles.org home) and "their lineage of mentors" (link: https://www.twineagles.org/lineage.html) for now. Joshua will make a dedicated lineage page on kambium.earth; repoint the link then.
+- /immersion: ask Pedro for the Terra Alta photos at 2400px (current ones are 1,600px at most) and the names of his photographers for the footer credit. Pedro and Melina are checking bios, Terra Alta facts, food, prices and terms (list in the project doc "20261202 immersion checks for Pedro and Mel"); fix anything they correct. Settle the walk time from Ulgueira (the page says 20 minutes in one place and 15 in another). Credit the bow drill and night candle and embers photos if Joshua names a photographer.
 - Foundation Training thumbnail: Melina is updating the Ticket Tailor image (Todoist task, label `melina`).
 - Crossed-out €300 on the All Six Sundays card: keep or remove?
 - Testimonials: only Mathilde's verified quote so far.
