@@ -300,4 +300,4 @@ footer .gap{outline:2px dashed #c0783f;outline-offset:3px}
 .ip .sechook::before{content:"";display:block;width:40px;height:1px;margin:0 auto 1.4rem;background:var(--clay)}
 .ip .bark .sechook{color:var(--sand)}
 @media (max-width:760px){.ip .hphoto::after{background:linear-gradient(180deg,rgba(40,14,8,.6) 0%,rgba(40,14,8,.5) 30%,rgba(40,14,8,.3) 48%,rgba(40,14,8,.3) 62%,rgba(40,14,8,.72) 100%)}}
-.ip .between.shape{margin-top:clamp(32px,4vw,48px)}
+.ip .between.shape{margin:clamp(32px,4vw,48px) 0 clamp(40px,5vw,64px)}
