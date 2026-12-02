@@ -307,3 +307,12 @@ footer .gap{outline:2px dashed #c0783f;outline-offset:3px}
 .ip .qrow .qtext .h3{margin-top:clamp(28px,3.5vw,44px)}
 .ip .qrow .totop{grid-column:1/-1}
 @media (max-width:760px){.ip .qgrid.qrow{grid-template-columns:1fr}.ip .qrow .detail{max-width:260px}}
+/* Weather drawing (gentle, not data), 2 Dec 2026 */
+.ip .wxart{margin:1.4rem 0 0;max-width:340px}
+.ip .wxart svg{display:block;width:100%;height:auto}
+.ip .wxart .sun{fill:var(--ember);filter:url(#riso)}
+.ip .wxart .sunrays line{stroke:var(--ember);stroke-width:3;stroke-linecap:round}
+.ip .wxart .cloud{fill:var(--sand);filter:url(#riso)}
+.ip .wxart .rain line{stroke:var(--clay);stroke-width:3;stroke-linecap:round}
+.ip .wxart .ridge2{fill:var(--clay);opacity:.55;filter:url(#riso)}
+.ip .wxart .ridge{fill:var(--rust);filter:url(#riso)}
