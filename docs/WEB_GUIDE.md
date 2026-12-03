@@ -255,7 +255,7 @@ Sun #F7E511: on bark only, one or two highlighted words at most. No cool greys, 
 1. Call `add_repo` with owner `kambiumearth`, repo `kambium-earth` (or `sundays-kambium-earth`) and access `push`. It attaches the repo to the session through Claude's GitHub app.
 2. Clone it exactly as the tool says (`git clone --depth 1 https://github.com/kambiumearth/<repo> /home/claude/<repo>`), make and check the changes there, commit.
 3. `git -c push.negotiate=true push origin HEAD:main`, then verify live (step 4 of the Chrome method below). GitHub Pages deploys through Actions, so a GitHub Actions incident (githubstatus.com) can delay the live site even after a good push.
-4. If `add_repo` is refused, use the options below. Never go back to the GitHub upload page first: on 2 Dec 2026 it hung on "Processing your files" six times in a row.
+4. If `add_repo` is refused, use the options below. Never go back to the GitHub upload page first: on 2 Dec 2026 it hung on "Processing your files" six times in a row. Those stalled uploads then committed by themselves about an hour later and one of them put back an old /immersion page (fixed 2 Dec 2026, 23:07 UTC). After any upload page attempt, check `git log origin/main` again later and compare the files with the intended version.
 
 **Second choice: the outbox (set up 17 Nov 2026).** Claude's shell on Joshua's Mac can read GitHub but Cowork blocks it from pushing, so Joshua runs one command and the push happens in his own Terminal.
 1. Connect the folder `KAMBIUM/kambium.earth website` to the session. In device_bash, clone the repo fresh into `$HOME` (outside the connected folders, so nothing in Joshua's folders is ever deleted), apply the changes with a script, check them and commit.
