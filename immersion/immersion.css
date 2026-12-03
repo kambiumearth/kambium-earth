@@ -316,3 +316,4 @@ footer .gap{outline:2px dashed #c0783f;outline-offset:3px}
 .ip .wxart .rain line{stroke:var(--clay);stroke-width:3;stroke-linecap:round}
 .ip .wxart .ridge2{fill:var(--clay);opacity:.55;filter:url(#riso)}
 .ip .wxart .ridge{fill:var(--rust);filter:url(#riso)}
+.ip .applybtn{margin-top:clamp(28px,4vw,40px)}
