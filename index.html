@@ -412,5 +412,10 @@ document.querySelectorAll('.yt').forEach(function(y){y.addEventListener('click',
 /* Site rule (WEB_GUIDE 1.13): any link outside kambium.earth and its subdomains opens in a new tab. Also catches links added by script. */
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href^="http"]').forEach(function(a){var h=a.hostname.toLowerCase();if(h!=='kambium.earth'&&!/\.kambium\.earth$/.test(h)){a.target='_blank';a.rel='noopener';}});});
 </script>
+<script>
+/* Land on #events (or any #id) even when photos and the events script shift the page after load, as in Instagram's in-app browser (14 Dec 2026) */
+(function(){var h=location.hash;if(!h||h.length<2)return;var stop=false;['touchstart','wheel','keydown'].forEach(function(t){window.addEventListener(t,function(){stop=true;},{once:true,passive:true});});function go(){if(stop)return;var el=document.getElementById(h.slice(1));if(el)el.scrollIntoView();}
+window.addEventListener('load',function(){go();setTimeout(go,400);setTimeout(go,1200);});})();
+</script>
 </body>
 </html>
