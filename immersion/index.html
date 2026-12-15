@@ -46,7 +46,7 @@ if(kc==='yes2')kbPixel();
 <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=20261112a">
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/immersion/immersion.css?v=20261203a">
+<link rel="stylesheet" href="/immersion/immersion.css?v=20261215a">
 </head>
 <body id="top">
 
@@ -93,6 +93,13 @@ if(kc==='yes2')kbPixel();
       <a class="btn ghost" href="#week">A sample week</a>
     </div>
     <p class="hhook">Learn to depend less on extractive systems, and more on <em>your relationship with the living Earth.</em></p>
+  </div>
+</section>
+
+<section class="band bark pad-m" id="film" data-nav="Video">
+  <div class="wrap">
+    <div class="video ifilm"><button class="yt" type="button" data-id="fJaUuL2GOsA" aria-label="Play video: Winter Wilderness Immersion at Terra Alta" style="background-image:url(https://i.ytimg.com/vi/fJaUuL2GOsA/hqdefault.jpg)"><span class="yt-play"></span></button></div>
+    <p class="yt-alt"><a href="https://www.youtube.com/watch?v=fJaUuL2GOsA" target="_blank" rel="noopener">Watch on YouTube →</a></p>
   </div>
 </section>
 
@@ -379,6 +386,10 @@ document.querySelectorAll('.yt').forEach(function(y){y.addEventListener('click',
 (function(){var n=Date.now();[].forEach.call(document.querySelectorAll('.nav li[data-until]'),function(li){if(new Date(li.getAttribute('data-until')).getTime()<=n)li.remove();});})();
 /* Site rule (WEB_GUIDE 1.13): any link outside kambium.earth and its subdomains opens in a new tab. Also catches links added by script. */
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href^="http"]').forEach(function(a){var h=a.hostname.toLowerCase();if(h!=='kambium.earth'&&!/\.kambium\.earth$/.test(h)){a.target='_blank';a.rel='noopener';}});});
+</script>
+<script>
+/* Tap-to-play video poster (same as the home page): loads youtube-nocookie only on tap */
+(function(){document.querySelectorAll('.yt').forEach(function(y){y.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y.dataset.id+'?autoplay=1&playsinline=1&rel=0';f.title=y.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';y.replaceWith(f)})});})();
 </script>
 </body>
 </html>

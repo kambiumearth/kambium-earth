@@ -317,3 +317,8 @@ footer .gap{outline:2px dashed #c0783f;outline-offset:3px}
 .ip .wxart .ridge2{fill:var(--clay);opacity:.55;filter:url(#riso)}
 .ip .wxart .ridge{fill:var(--rust);filter:url(#riso)}
 .ip .applybtn{margin-top:clamp(28px,4vw,40px)}
+
+/* #film: immersion video under the hero (15 Dec 2026) */
+.ip #film .ifilm{max-width:960px;margin:0 auto}
+.ip #film .yt-alt{max-width:960px;margin:.8rem auto 0;text-align:center}
+.ip #film .yt-alt a{color:var(--sand,#e8c9a0)}
