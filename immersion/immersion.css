@@ -322,3 +322,25 @@ footer .gap{outline:2px dashed #c0783f;outline-offset:3px}
 .ip #film .ifilm{max-width:960px;margin:0 auto}
 .ip #film .yt-alt{max-width:960px;margin:.8rem auto 0;text-align:center}
 .ip #film .yt-alt a{color:var(--sand,#e8c9a0)}
+
+/* #terms numbered lists, week 3 note, #faq toggles (16 Dec 2026): hairlines, no cards */
+.ip .terms ol.hl.num{padding-left:1.3em}
+.ip .weeks .wnote{margin-top:.9rem;font-weight:300}
+.ip .faqgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);align-items:start}
+.ip .faqhead .detail{margin-top:1.6rem;aspect-ratio:4/5;max-width:300px;position:relative}
+.ip .faqhead .detail img{height:100%;object-fit:cover;object-position:50% 70%}
+.ip .faq .h3{margin:0 0 .4rem}
+.ip .faq .h3~.h3{margin-top:2.6rem}
+.ip .faq details{border-top:1px solid var(--hairline);padding:0}
+.ip .faq details:last-of-type,.ip .faq details:has(+ .h3){border-bottom:1px solid var(--hairline)}
+.ip .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 0;min-height:44px;box-sizing:border-box;padding-right:0;position:static;font:400 1.15rem/1.35 var(--font-display);color:var(--rust6)}
+.ip .faq summary::-webkit-details-marker{display:none}
+.ip .faq summary::after{position:static;content:"+";font:300 1.4rem/1 var(--font-body,inherit);color:var(--rust);flex:none}
+.ip .faq details[open] summary::after{content:"\2212"}
+.ip .faq summary:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.ip .faq .ans{padding:0 0 1.1rem;max-width:62ch}
+.ip .faq .ans p{margin:0}.ip .faq .ans p+p,.ip .faq .ans p+ul{margin-top:.7rem}
+.ip .faq .ans ol,.ip .faq .ans ul{margin:.5rem 0 0;padding-left:1.3em}
+.ip .faq .ans li{margin:.25rem 0}
+.ip .faqgrid .totop{grid-column:1/-1}
+@media (max-width:760px){.ip .faqgrid{grid-template-columns:1fr}.ip .faqhead .detail{max-width:220px;margin-bottom:1.6rem}}
