@@ -344,3 +344,7 @@ footer .gap{outline:2px dashed #c0783f;outline-offset:3px}
 .ip .faq .ans li{margin:.25rem 0}
 .ip .faqgrid .totop{grid-column:1/-1}
 @media (max-width:760px){.ip .faqgrid{grid-template-columns:1fr}.ip .faqhead .detail{max-width:220px;margin-bottom:1.6rem}}
+
+/* #terms as toggles (Joshua, 16 Dec 2026): reuses the #faq toggle styles */
+.ip .terms.faq .tnote{font-size:.92rem;color:var(--muted,#7a5a48);margin:0 0 .6rem}
+.ip .terms.faq .ans>p+p,.ip .terms.faq .ans>p+ol,.ip .terms.faq .ans>p+ul,.ip .terms.faq .ans>ol+p,.ip .terms.faq .ans>ul+p{margin-top:.7rem}
