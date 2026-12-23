@@ -1,6 +1,6 @@
 # Kambium style guide: web essentials
 
-Master copy: docs/STYLE_GUIDE.md in github.com/kambiumearth/kambium-earth. Version 20261103. The visual reference is the Kambium Design System artifact in Claude (README, Human Touch Rules, components). The original Claude Design system (claude.ai/design/p/b60a532f-ac62-48e1-980f-3ab309e87897) closes 14 Dec 2026. The live code tokens are in each repo's style.css; keep this file, the Design System and the code in step.
+Master copy: docs/STYLE_GUIDE.md in github.com/kambiumearth/kambium-earth. Version 20261223. The visual reference is the Kambium Design System artifact in Claude (README, Human Touch Rules, components). The original Claude Design system (claude.ai/design/p/b60a532f-ac62-48e1-980f-3ab309e87897) closes 14 Dec 2026. The live code tokens are in each repo's style.css; keep this file, the Design System and the code in step.
 
 Rules marked (Joshua, 3 Nov 2026) come from his review of the mentoring page sketch and apply to every page from now on.
 
@@ -43,7 +43,13 @@ No cool greys, blue, purple or decorative gradients. Neutrals always warm.
 - Credit the photographer once, in the footer ("Photos: Melanie Pyne").
 - **Sharp on retina screens.** Export from the original camera files at: full-width hero and photo bands 2400px wide; half-width photos 2000px; tall inline photos about 1700px on the long edge; portraits about 1400px. Never upscale a small export.
 - **Phones keep the main person in frame.** Crop the same photo with object-position so the main person in the photo sits in the centre (on the mentoring hero that is Melina; Joshua chose this on 3 Nov 2026), and check that faces sit clear of text and buttons at 360, 390 and 430px. Don't swap in a different photo that loses them.
-- Over a photo: the flat bark shade rgba(40,14,8,.6) by default. In the hero and the closing photo band only, a **soft bark fade** keeps faces and sky clear: start no darker than about 50% behind the words and ease out over several stops (for example .5, .4, .26, .12, .04, 0 by about 70% of the photo); on phones it runs top to bottom. Never a hard band of bark or a fade that turns the sky brown. Words over a photo get a very soft shadow (0 1px 18px, 45%) for legibility.
+- **The shade under words on a photo takes its colour from the photo** (Joshua, 23 Dec 2026). This replaces the brown bark shade. Aim for a shade nobody notices.
+  - Only when needed: if the words already read at 4.5:1 on the photo, use no shade.
+  - Colour: sample the part of the photo the words cover, keep its hue and take it down to a very dark tone. Dark blue sea gives a darker blue, green forest a near-black green. Never bark, rust or one fixed colour for every photo.
+  - Strength: the lightest that brings the words to 4.5:1 against the brightest patch behind them. Busy areas (straw, leaves, stripes) get about 40% even if the contrast already passes.
+  - Shape: even behind the words, then a long fade over several stops so no edge shows; keep it off faces. On phones it runs top to bottom.
+  - Code: write the shade as `rgba(var(--photo-tone,40,14,8),.5)` and set `--photo-tone: r,g,b` on the section for each photo. The brown value is only the fallback for a photo without a sampled tone.
+  - Words over a photo get a very soft shadow (0 1px 18px, 45%). A photo that runs into a solid ground still fades to that ground's own colour.
 - Mentoring pages: Joshua and Melina appear only in the hero, Your Mentor and the closing band. The mentor portrait is the long-hair portrait (images/image04.jpg).
 
 ## Drawings
