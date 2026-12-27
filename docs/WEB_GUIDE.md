@@ -213,6 +213,8 @@ Shortened 2 Dec 2026 (Joshua): #week ends with a second `.alentejo.sunday` block
 
 Deposit changed 14 Dec 2026 (Joshua): €200 (was €400) on /immersion (#price, #apply step 1), the home page card and Tally 0V6BJB. #price "How payment works" now lists the balance paid in full on arrival: €1,550 early bird, €1,700 from 1 Jan, €1,600 past Terra Alta students, €1,950 supporter, €800 scholarship (work-trade balance stays off the page). Cancellation after acceptance (Joshua, 14 Dec 2026): full deposit refund up to 8 Jan 2027 (six weeks out), no refund from 9 Jan 2027; the half-refund tier is gone.
 
+Applications are free since 27 Dec 2026 (Joshua and Melina): no money is sent with the application. Order: application, email to confirm interest, interview, then the €200 deposit if it feels right on both sides. Changed on /immersion (#terms, #apply, #faq), the home page card and Tally 0V6BJB (deposit question, proof upload and bank details removed). This replaces every earlier note here that says the deposit comes with the application.
+
 ### /immersion/details/ (hidden page for applicants)
 `immersion/details/index.html`, `noindex, nofollow`, linked from nowhere on the site; Joshua sends the link to applicants and to people who ask on social media. Same head, header and footer as /immersion, shares `immersion.css` (rules at the end, marked "/immersion/details"), no Tally scripts, no section guide, no floating Apply button. Sections: `#details` (bark intro, links back to /immersion/) · `#weather` (parchment: full weather text and the March chart, the full What to Bring list, then Good to Know in `.know`) · `#ask` (bark, email line). Never give a class the name `wide` inside main.ip: `.ip .wide` is the 21:9 photo strip.
 
